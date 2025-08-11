@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secret Number - Guess The Number</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🎲 Secret Number</h1>
+  </header>
+  <main>
+    <section class="game-card">
+      <div class="difficulty-selector">
+        <button data-difficulty="easy">Easy</button>
+        <button data-difficulty="medium" class="active">Medium</button>
+        <button data-difficulty="hard">Hard</button>
+      </div>
+
+      <p id="range-display" class="range-text"></p>
+
+      <input type="number" id="guess-input" placeholder="Enter your guess..." autocomplete="off" />
+      <button id="guess-btn" class="primary-btn">Guess</button>
+
+      <p id="feedback" class="message"></p>
+      <p id="attempts-display" class="attempts-text"></p>
+
+      <div id="history" class="history-list"></div>
+
+      <div class="actions">
+        <button id="new-game" class="secondary-btn">New Game</button>
+        <button id="try-again" class="secondary-btn hidden">Try Again</button>
+        <button id="reset-scores" class="reset-btn">Reset Scores</button>
+      </div>
+    </section>
+
+    <aside id="scoreboard" class="scoreboard hidden">
+      <h2>Highscores</h2>
+      <div id="highscores"></div>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

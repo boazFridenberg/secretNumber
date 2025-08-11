@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  direction: ltr;
+}
+
+header {
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+}
+
+main {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 960px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  padding: 30px;
+  width: 350px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.difficulty-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.difficulty-selector button {
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 22px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.difficulty-selector button.active,
+.difficulty-selector button:hover {
+  background: #ff6f61;
+  box-shadow: 0 4px 12px rgba(255,111,97,0.7);
+}
+
+.range-text {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.8px;
+}
+
+#guess-input {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 15px;
+  outline: none;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.15);
+  color: white;
+  transition: box-shadow 0.3s ease;
+}
+
+#guess-input:focus {
+  box-shadow: 0 0 12px #ff6f61;
+  background: rgba(255,255,255,0.25);
+}
+
+.primary-btn {
+  background: #ff6f61;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 0;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 18px rgba(255,111,97,0.5);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.primary-btn:hover {
+  background: #ff3b2f;
+  box-shadow: 0 8px 24px rgba(255,59,47,0.7);
+}
+
+.message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  user-select: none;
+  min-height: 44px;
+  opacity: 0.95;
+}
+
+.message.info {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.attempts-text {
+  margin-top: 15px;
+  font-weight: 600;
+  text-align: center;
+  user-select: none;
+}
+
+.history-list {
+  margin-top: 18px;
+  max-height: 110px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.history-list div {
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: #eee;
+}
+
+.actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  user-select: none;
+}
+
+.secondary-btn:hover {
+  background: rgba(255,255,255,0.45);
+}
+
+.reset-btn {
+  background: transparent;
+  color: #ff6f61;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: none;
+  user-select: none;
+}
+
+.reset-btn:hover {
+  color: #ff3b2f;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.scoreboard {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  padding: 25px;
+  width: 280px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+}
+
+.scoreboard h2 {
+  margin: 0 0 15px 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: white;
+  letter-spacing: 0.8px;
+  user-select: none;
+}
+
+#highscores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#highscores div {
+  background: rgba(255,255,255,0.15);
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  user-select: none;
+}
+
+#highscores div span {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+#try-again {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ff6f61;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 16px 40px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 111, 97, 0.7);
+  z-index: 10000;
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+#try-again:hover {
+  background: #ff3b2f;
+}
